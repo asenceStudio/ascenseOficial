@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForoDev - Comunidad de Desarrolladores</title>
+    <link rel="stylesheet" href="./css/comunidad.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="logo-text">ForoDev</span>
+                </div>
+
+                <div class="search-container">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Buscar en ForoDev...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="icon-button notification-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                    </svg>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="icon-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </button>
+
+                <button class="create-post-button" id="createPostBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5v14"></path>
+                    </svg>
+                    Crear Post
+                </button>
+
+                <div class="avatar">
+                    <img src="/diverse-user-avatars.png" alt="Usuario">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-wrapper">
+            <!-- Main Feed -->
+            <main class="main-feed">
+                <div class="feed-header">
+                    <div class="feed-title-section">
+                        <h1 class="feed-title">Inicio</h1>
+                        <div class="filter-buttons">
+                            <button class="filter-button active">Mejor</button>
+                            <button class="filter-button">Nuevo</button>
+                            <button class="filter-button">Top</button>
+                        </div>
+                    </div>
+                    <button class="create-post-button-mobile" id="createPostBtnMobile">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5v14"></path>
+                        </svg>
+                        Crear
+                    </button>
+                </div>
+
+                <!-- Posts Container -->
+                <div id="postsContainer" class="posts-container"></div>
+            </main>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Popular Communities -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <h3>Comunidades Populares</h3>
+                    </div>
+                    <div class="communities-list">
+                        <div class="community-item">
+                            <div class="community-info">
+                                <div class="community-icon">💻</div>
+                                <div>
+                                    <p class="community-name">r/programacion</p>
+                                    <p class="community-members">2.4M miembros</p>
+                                </div>
+                            </div>
+                            <button class="join-button">Unirse</button>
+                        </div>
+                        <div class="community-item">
+                            <div class="community-info">
+                                <div class="community-icon">⚡</div>
+                                <div>
+                                    <p class="community-name">r/javascript</p>
+                                    <p class="community-members">1.8M miembros</p>
+                                </div>
+                            </div>
+                            <button class="join-button">Unirse</button>
+                        </div>
+                        <div class="community-item">
+                            <div class="community-info">
+                                <div class="community-icon">🌐</div>
+                                <div>
+                                    <p class="community-name">r/desarrolloweb</p>
+                                    <p class="community-members">1.2M miembros</p>
+                                </div>
+                            </div>
+                            <button class="join-button">Unirse</button>
+                        </div>
+                        <div class="community-item">
+                            <div class="community-info">
+                                <div class="community-icon">🐍</div>
+                                <div>
+                                    <p class="community-name">r/python</p>
+                                    <p class="community-members">980K miembros</p>
+                                </div>
+                            </div>
+                            <button class="join-button">Unirse</button>
+                        </div>
+                        <div class="community-item">
+                            <div class="community-info">
+                                <div class="community-icon">🚀</div>
+                                <div>
+                                    <p class="community-name">r/carreradev</p>
+                                    <p class="community-members">750K miembros</p>
+                                </div>
+                            </div>
+                            <button class="join-button">Unirse</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Contributors -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="6"></circle>
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                        </svg>
+                        <h3>Top Contribuidores</h3>
+                    </div>
+                    <div class="contributors-list">
+                        <div class="contributor-item">
+                            <span class="contributor-rank">#1</span>
+                            <div class="avatar-small">CM</div>
+                            <div class="contributor-info">
+                                <p class="contributor-name">CodeMaster</p>
+                                <p class="contributor-points">12.5K puntos</p>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <span class="contributor-rank">#2</span>
+                            <div class="avatar-small">DG</div>
+                            <div class="contributor-info">
+                                <p class="contributor-name">DevGuru</p>
+                                <p class="contributor-points">10.2K puntos</p>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <span class="contributor-rank">#3</span>
+                            <div class="avatar-small">TW</div>
+                            <div class="contributor-info">
+                                <p class="contributor-name">TechWizard</p>
+                                <p class="contributor-points">9.8K puntos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                            <line x1="16" x2="16" y1="2" y2="6"></line>
+                            <line x1="8" x2="8" y1="2" y2="6"></line>
+                            <line x1="3" x2="21" y1="10" y2="10"></line>
+                        </svg>
+                        <h3>Próximos Eventos</h3>
+                    </div>
+                    <div class="events-list">
+                        <div class="event-item">
+                            <p class="event-title">Hackathon 2025</p>
+                            <p class="event-date">15 de Octubre • Online</p>
+                        </div>
+                        <div class="event-item">
+                            <p class="event-title">Workshop: React Avanzado</p>
+                            <p class="event-date">22 de Octubre • Presencial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Stats -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <h3>Estadísticas</h3>
+                    </div>
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <span class="stat-label">Usuarios activos</span>
+                            <span class="stat-value">45.2K</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Posts hoy</span>
+                            <span class="stat-value">1,234</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Comentarios</span>
+                            <span class="stat-value">8,567</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crear Nuevo Post</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="modal-input" placeholder="Título del post" id="postTitle">
+                <textarea class="modal-textarea" placeholder="Contenido del post (opcional)" id="postContent"></textarea>
+                <input type="text" class="modal-input" placeholder="Tags (separados por coma)" id="postTags">
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button-cancel" id="cancelPost">Cancelar</button>
+                <button class="modal-button-submit" id="submitPost">Publicar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./JS/comunidad.js"></script>
+</body>
+</html>

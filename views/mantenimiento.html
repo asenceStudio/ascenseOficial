@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCENSE - Mantenimiento Programado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background-color: #000000;
+            color: #e6e6e6;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #0a0a0a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 16px 24px;
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .status-badge {
+            background-color: #1a1a1a;
+            color: #ffa500;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #333333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ffa500;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 32px;
+        }
+
+        .main-content {
+            background-color: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            background-color: #1a1a1a;
+            border: 2px solid #333333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            color: #ffffff;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #b3b3b3;
+            margin-bottom: 32px;
+        }
+
+        .info-section {
+            background-color: #0f0f0f;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .info-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-section p {
+            color: #b3b3b3;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-section li {
+            color: #b3b3b3;
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .info-section li:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #666666;
+            font-weight: bold;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            background-color: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+        }
+
+        .timeline-time {
+            font-weight: 600;
+            color: #ffffff;
+            min-width: 120px;
+        }
+
+        .timeline-description {
+            color: #b3b3b3;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sidebar-card {
+            background-color: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .sidebar-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .status-value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .status-operational {
+            color: #4ade80;
+        }
+
+        .status-maintenance {
+            color: #ffa500;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            color: #666666;
+        }
+
+        .link-list {
+            list-style: none;
+        }
+
+        .link-list li {
+            margin-bottom: 12px;
+        }
+
+        .link-list a {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .link-list a:hover {
+            color: #ffffff;
+        }
+
+        .footer {
+            background-color: #0a0a0a;
+            border-top: 1px solid #2a2a2a;
+            padding: 32px 24px;
+            margin-top: 48px;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-text {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Added comprehensive responsive breakpoints for all screen sizes */
+        
+        /* Tablet landscape and smaller desktops */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 32px 20px;
+                gap: 24px;
+            }
+            
+            .main-content {
+                padding: 32px;
+            }
+        }
+
+        /* Tablet portrait */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 24px 16px;
+            }
+
+            .sidebar {
+                order: -1;
+            }
+
+            .main-content {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Mobile landscape and small tablets */
+        @media (max-width: 640px) {
+            .header {
+                padding: 12px 16px;
+            }
+            
+            .header-content {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+                letter-spacing: 1px;
+            }
+            
+            .status-badge {
+                padding: 4px 12px;
+                font-size: 12px;
+            }
+            
+            .container {
+                padding: 20px 12px;
+                gap: 20px;
+            }
+            
+            .main-content {
+                padding: 20px;
+                border-radius: 6px;
+            }
+            
+            .icon-container {
+                width: 64px;
+                height: 64px;
+                margin-bottom: 24px;
+            }
+            
+            .icon {
+                width: 32px;
+                height: 32px;
+            }
+            
+            h1 {
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+            
+            .subtitle {
+                font-size: 15px;
+                margin-bottom: 24px;
+            }
+            
+            .info-section {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+            
+            .info-section h2 {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+            
+            .info-section p {
+                font-size: 14px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                gap: 8px;
+                padding: 12px;
+            }
+            
+            .timeline-time {
+                min-width: auto;
+                font-size: 14px;
+            }
+            
+            .timeline-description {
+                font-size: 14px;
+            }
+            
+            .sidebar-card {
+                padding: 16px;
+            }
+            
+            .sidebar-card h3 {
+                font-size: 15px;
+                margin-bottom: 12px;
+            }
+            
+            .status-item {
+                padding: 10px 0;
+            }
+            
+            .status-label,
+            .status-value {
+                font-size: 13px;
+            }
+            
+            .contact-item {
+                font-size: 13px;
+                padding: 10px 0;
+            }
+            
+            .link-list a {
+                font-size: 13px;
+            }
+            
+            .footer {
+                padding: 24px 16px;
+                margin-top: 32px;
+            }
+            
+            .footer-text {
+                font-size: 13px;
+            }
+            
+            .footer-links {
+                gap: 16px;
+            }
+            
+            .footer-links a {
+                font-size: 13px;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 18px;
+            }
+            
+            .status-badge {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+            
+            .info-section {
+                padding: 14px;
+            }
+            
+            .info-section h2 {
+                font-size: 15px;
+                flex-wrap: wrap;
+            }
+            
+            .info-section li {
+                padding-left: 20px;
+                font-size: 14px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 360px) {
+            .container {
+                padding: 16px 8px;
+            }
+            
+            .main-content {
+                padding: 16px;
+            }
+            
+            .icon-container {
+                width: 56px;
+                height: 56px;
+            }
+            
+            .icon {
+                width: 28px;
+                height: 28px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .info-section {
+                padding: 12px;
+            }
+            
+            .sidebar-card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-text">ASCENSE</div>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Mantenimiento en Progreso
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="icon-container">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </div>
+
+            <h1>Mantenimiento Programado del Sistema</h1>
+            <p class="subtitle">Estamos realizando mejoras importantes para ofrecerte una mejor experiencia</p>
+
+            <div class="info-section">
+                <h2>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    ¿Qué está sucediendo?
+                </h2>
+                <p>Nuestro equipo técnico está realizando un mantenimiento programado para implementar nuevas funcionalidades, optimizar el rendimiento del sistema y aplicar actualizaciones de seguridad críticas.</p>
+                <p>Durante este período, todos los servicios de ASCENSE estarán temporalmente no disponibles.</p>
+            </div>
+
+            <div class="info-section">
+                <h2>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Cronograma de Mantenimiento
+                </h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">1D - 2D</div>
+                        <div class="timeline-description">Preparación del sistema y respaldo de datos</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">5H - 1D</div>
+                        <div class="timeline-description">Implementación de actualizaciones principales</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">1D - 2D</div>
+                        <div class="timeline-description">Pruebas de sistema y verificación de integridad</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Mejoras Incluidas
+                </h2>
+                <ul>
+                    <li>Optimización del rendimiento y velocidad de carga</li>
+                    <li>Nuevas funcionalidades de seguridad avanzadas</li>
+                    <li>Actualización de la infraestructura del servidor</li>
+                    <li>Mejoras en la interfaz de usuario y experiencia</li>
+                    <li>Corrección de errores reportados por usuarios</li>
+                    <li>Implementación de nuevas herramientas de análisis</li>
+                </ul>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3>Estado del Sistema</h3>
+                <div class="status-item">
+                    <span class="status-label">Aplicación Web</span>
+                    <span class="status-value status-maintenance">Mantenimiento</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">API REST</span>
+                    <span class="status-value status-maintenance">Mantenimiento</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Base de Datos</span>
+                    <span class="status-value status-maintenance">Mantenimiento</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Autenticación</span>
+                    <span class="status-value status-maintenance">Mantenimiento</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Página de Estado</span>
+                    <span class="status-value status-operational">Operacional</span>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Información de Contacto</h3>
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    ascense.studio@gmail.com
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    +1 (555) 123-4567
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Recursos Útiles</h3>
+                <ul class="link-list">
+                    <li><a href="#">Página de Estado del Sistema</a></li>
+                    <li><a href="#">Documentación Técnica</a></li>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Suscribirse a Actualizaciones</a></li>
+                    <li><a href="#">Aplicación Móvil</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                © 2025 ASCENSE. Todos los derechos reservados.
+            </div>
+            <div class="footer-links">
+                <a href="#">Términos de Servicio</a>
+                <a href="#">P olítica de Privacidad</a>
+                <a href="#">Estado del Sistema</a>
+                <a href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

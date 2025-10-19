@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCENSE - Administración de Exámenes</title>
+    <!-- FONTAWESOME -->
+    <script src="https://kit.fontawesome.com/6788e71a64.js" crossorigin="anonymous"></script>
+    <!-- ARCHIVO CSS PRINCIPAL -->
+    <link rel="stylesheet" href="./css/panel-examenes.css">
+</head>
+
+<body>
+    <aside class="aside">
+        <!-- Boton para abrir y cerrar menu -->
+        <button class="menu-toggle" onclick="toggleMenu()">
+            < </button>
+                <h2 class="aside-title">ASCENSE</h2>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="panel-usuarios.html" class="nav-link">Usuarios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="panel-examenes.html" class="nav-link active">Exámenes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="panel-resultados.html" class="nav-link">Resultados</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="panel-configuracion.html" class="nav-link">Configuración</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="aside-account">
+                    <!-- Icono de fontawesome -->
+                    <i class="fa-solid fa-user-gear"></i>
+                    <button class="account-config">Cuenta</button>
+                </div>
+    </aside>
+    <main class="main">
+
+        <div class="container">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" alt="Perfil"
+                        class="profile-avatar">
+                    <div class="profile-info">
+                        <h2></h2>
+                        <p class="username"></p>
+                        <p class="email"></p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Nombre Completo</div>
+                        <div class="stat-value stat-value-name "></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Cuenta Creada</div>
+                        <div class="stat-value stat-value-created-at"></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Rol</div>
+                        <div class="stat-value stat-value-rol"></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Exámenes Creados</div>
+                        <div class="stat-value stat-value-exams"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-header">
+                <h1>Administración de Exámenes</h1>
+                <button class="btn btn-primary" onclick="crearExamen()">+ Crear Nuevo Examen</button>
+                <button onclick="crearPregunta()" class="btn">+ Crear Pregunta</button>
+
+            </div>
+
+            <div class="exams-container">
+                <div class="table-header">
+                    <h2>Todos los Exámenes</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Buscar exámenes..." onkeyup="buscarExamenes()">
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="examsTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre del Examen</th>
+                                <th>Autor</th>
+                                <th>Fecha Límite</th>
+                                <th>Duración</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="examsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <section class="content-modal">
+            <form action="exams" method="post" class="modal-create-exam">
+                <!-- name - description - deadline -->
+                <input id="name" type="text" name="name" placeholder="Nombre del examen">
+                <!-- <input type="text" name="status" placeholder="Author"> -->
+                <textarea id="description" name="description" placeholder="Descripcion del examen"></textarea>
+                <!-- <input id="duration" type="number" name="duration" placeholder="60 minutos"> -->
+                <input id="deadline" type="datetime-local" name="deadline">
+                <input id="deadline" type="datetime-" name="deadline">
+                <select id="status" name="status">
+                    <option value="published">public</option>
+                    <option value="archived">private</option>
+                </select>
+                <div class="form-btns">
+
+                    <button class="btn-sesion">Crear examen</button>
+                    <button class="btn-cerrar-sesion" onclick="cerrarModal()">Cancelar</button>
+                </div>
+            </form>
+
+        </section>
+        <div class="content-modal modal-create-question">
+            <form id="formCreateQuestion">
+                <h2>Crear Pregunta</h2>
+
+                <label for="examQuestion">Examen:</label>
+                <select id="examQuestion" required></select>
+
+                <label for="questionText">Pregunta:</label>
+                <textarea id="questionText" rows="3" required></textarea>
+
+                <label>Opciones:</label>
+                <input type="text" id="opt1" placeholder="Opción correcta" required>
+                <input type="text" id="opt2" placeholder="Opción 2" required>
+                <input type="text" id="opt3" placeholder="Opción 3" required>
+                <input type="text" id="opt4" placeholder="Opción 4" required>
+
+                <label for="correctAnswer">Respuesta correcta:</label>
+                <!-- <select id="correctAnswer" required>
+                    <option value="0">Opción 1</option>
+                    <option value="1">Opción 2</option>
+                    <option value="2">Opción 3</option>
+                    <option value="3">Opción 4</option>
+                </select> -->
+
+                <!-- <label for="imageQuestion">Imagen (opcional):</label> -->
+                <!-- <input type="file" id="imageQuestion" accept="image/*"> -->
+
+                <button type="submit">Crear Pregunta</button>
+                <button type="button" onclick="cerrarModal()">Cancelar</button>
+            </form>
+        </div>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./JS/panel-examenes.js"></script>
+</body>
+
+</html>

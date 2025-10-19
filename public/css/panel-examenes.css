@@ -1,0 +1,798 @@
+:root {
+    --primary-color: #1a73e8;
+    --secondary-color: #fbbc04;
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --border-color: #2a2a2a;
+    --hover-bg-color: #1f1f1f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background-color: #000000;
+    color: #b3b3b3;
+    line-height: 1.6;
+}
+
+/* ======== ASIDE ====== */
+aside {
+    overflow: scroll;
+    scrollbar-width: none;
+    position: relative;
+    width: 250px;
+    background-color: #0a0a0a;
+    border-right: 1px solid #2a2a2a;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+aside .aside-title {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+aside nav ul {list-style: none;}
+aside .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+aside .nav-item a {
+    color: #b3b3b3;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    display: block;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+aside .nav-item a:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+/* aside-account */
+aside .aside-account {
+    color: white;
+    background: #0f0f0f;
+    margin-top: auto;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #2a2a2a;
+    gap: 10px;
+}
+
+.account-config  {
+    color: white;
+    padding: 10px 40px;
+    border-radius: 5px;
+    border: 1px solid #2a2a2a;
+    background: #1a1a1a;
+}
+
+.account-config:hover {
+    background-color: #ffffff;
+    color: #000000;
+    cursor: pointer;
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    position: absolute;
+    top: 20px;
+    right: -15px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+}
+/* ==== MAIN === */
+main {
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh;
+    background-color: #000000;
+}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+/* User Profile Card */
+.profile-card {
+    background-color: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+}
+
+.profile-info h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.profile-info .username {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.profile-info .email {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-item {
+    background-color: #0f0f0f;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+}
+
+.stat-label {
+    color: #666666;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.main-header h1 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.btn-primary:hover {
+    background-color: #e6e6e6;
+    transform: translateY(-2px);
+}
+
+/* Exams Table */
+.exams-container {
+    background-color: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-header {
+    background-color: #0f0f0f;
+    padding: 20px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.table-header h2 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.search-bar {
+    margin-top: 15px;
+}
+
+.search-bar input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 15px;
+    background-color: #000000;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #ffffff;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: #0f0f0f;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    color: #666666;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #1a1a1a;
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #0f0f0f;
+}
+
+.exam-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-published {
+    background-color: #1a4d1a;
+    color: #4ade80;
+    border: 1px solid #2d6b2d;
+}
+
+.badge-draft {
+    background-color: #4d4d1a;
+    color: #fbbf24;
+    border: 1px solid #6b6b2d;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: transparent;
+}
+
+.btn-edit {
+    color: #60a5fa;
+    border-color: #60a5fa;
+}
+
+.btn-edit:hover {
+    background-color: #1e3a5f;
+}
+
+.btn-publish {
+    color: #4ade80;
+    border-color: #4ade80;
+}
+
+.btn-publish:hover {
+    background-color: #1a4d1a;
+}
+
+.btn-delete {
+    color: #f87171;
+    border-color: #f87171;
+}
+
+.btn-delete:hover {
+    background-color: #4d1a1a;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.modal-header {
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.modal-header p {
+    color: #666666;
+    font-size: 14px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.btn-cancel {
+    background-color: transparent;
+    color: #b3b3b3;
+    border: 1px solid #2a2a2a;
+}
+
+.btn-cancel:hover {
+    background-color: #0f0f0f;
+}
+
+.btn-confirm {
+    background-color: #f87171;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-confirm:hover {
+    background-color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrapper {
+        overflow-x: scroll;
+    }
+
+    table {
+        min-width: 800px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn-small {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .main-header h1 {
+        font-size: 22px;
+    }
+
+    .user-info {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
+
+.btn-cerrar-sesion {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #fc2c2c;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cerrar-sesion:hover {
+    background-color: #fc2c2c;
+    color: #ffffff;
+}
+
+.btn-sesion {
+    background-color: transparent;
+    color: #ffffff;
+    /* Color verde */
+    border: 1px solid #22c55e;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* hover de btn sesion */
+.btn-sesion:hover {
+    background-color: #22c55e;
+    color: #ffffff;
+}
+
+.modal-create-exam {
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #0a0a0a;
+    z-index: 1000;
+}
+
+.modal-create-exam input,
+textarea {
+    padding: 10px 15px;
+    background-color: #000000;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 10px;
+    width: 100%;
+
+}
+
+.modal-create-exam.active {
+    display: block;
+}
+
+/* Contenedor del modal */
+.content-modal {
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 999;
+}
+
+.form-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Quiero que al abrir el modal nos de una animamcion del blur, esta animacion se le pondra al contenedor del modal */
+.content-modal {
+    animation: fadeIn 1s ease;
+}
+
+.content-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content-modal:not(.active) {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        backdrop-filter: blur(0px);
+    }
+
+    to {
+        backdrop-filter: blur(10px);
+    }
+}
+
+/* Animacion para el div de los inputs*/
+.modal-create-exam {
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translate(-50%, 60%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+}
+
+/* ===== Modal Crear Pregunta ===== */
+.modal-create-question {
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 10px;
+    max-width: 450px;
+    width: 90%;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #0a0a0a;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    animation: slideFadeIn 0.5s forwards;
+}
+
+/* Contenedor de fondo con blur */
+.content-modal-question {
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.75);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInBg 0.5s ease;
+}
+
+/* Animaciones */
+@keyframes slideFadeIn {
+    from {
+        transform: translate(-50%, -60%);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInBg {
+    from { backdrop-filter: blur(0px); opacity: 0; }
+    to { backdrop-filter: blur(10px); opacity: 1; }
+}
+
+/* Header del modal */
+.modal-create-question .modal-header {
+    margin-bottom: 20px;
+}
+
+.modal-create-question .modal-header h3 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.modal-create-question .modal-header p {
+    color: #888888;
+    font-size: 14px;
+}
+
+/* Inputs */
+
+
+.modal-create-question input,
+.modal-create-question select{
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+    background-color: #121212;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 12px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.modal-create-question input:focus,
+.modal-create-question select:focus,
+.modal-create-question textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 8px rgba(26,115,232,0.5);
+}
+
+/* Botones */
+.modal-create-question .form-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.modal-create-question .btn-cancel {
+    background-color: transparent;
+    color: #b3b3b3;
+    border: 1px solid #2a2a2a;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.modal-create-question .btn-cancel:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.modal-create-question .btn-confirm {
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.modal-create-question .btn-confirm:hover {
+    background-color: #155ab6;
+    transform: translateY(-1px);
+}
+
+/* Imagen de preview opcional */
+.modal-create-question .image-preview {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #2a2a2a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-create-question {
+        max-width: 90%;
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-create-question {
+        padding: 20px 15px;
+    }
+
+    .modal-create-question .modal-header h3 {
+        font-size: 20px;
+    }
+}
